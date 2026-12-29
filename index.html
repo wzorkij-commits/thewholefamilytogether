@@ -2275,7 +2275,7 @@ $('years').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  else if(d.w){window.WORLD?.go(d.w);$('world').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}};
 year(1941);
 /* ---- Семейная копилка: записи и фотографии родных ---- */
-const SUPA={url:'',key:'',table:'notes',bucket:'media'};
+const SUPA={url:'https://hghefyizgitnojqbrdde.supabase.co',key:'sb_publishable_-Yp8rphFMNJitzh5CqLE1A_vQo2iqp8',table:'notes',bucket:'media'};
 const NOTES={},PILE=[];
 const mUrl=p=>p&&SUPA.url?`${SUPA.url}/storage/v1/object/public/${SUPA.bucket}/${p}`:'';
 const mList=n=>{const a=Array.isArray(n.media)?n.media:(n.media?JSON.parse(n.media):[]);if(n.photo)a.push({key:n.photo,type:'image/jpeg'});return a};
