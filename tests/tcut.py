@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ c=b.new_context(viewport={'width':1280,'height':1000});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
+ g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:300]))
+ g.goto('http://localhost:8123/index.html');g.wait_for_timeout(3000)
+ g.evaluate("document.getElementById('cut').scrollIntoView()");g.wait_for_timeout(400)
+ print('ровня 40:',g.evaluate("document.querySelectorAll('#agl .row').length"),'|',g.inner_text('#agc'))
+ print(g.inner_text('#agl').replace('\n',' / ')[:220])
+ g.screenshot(path='c_age.png',timeout=60000)
+ g.evaluate("document.getElementById('agn').value=20;document.getElementById('agn').dispatchEvent(new Event('input'))");g.wait_for_timeout(300)
+ print('ровня 20:',g.evaluate("document.querySelectorAll('#agl .row').length"))
+ g.evaluate("document.getElementById('tab-meet').click()");g.wait_for_timeout(300)
+ print('пересечение:',g.inner_text('#mres').replace('\n',' / ')[:300])
+ g.screenshot(path='c_meet.png',timeout=60000)
+ g.evaluate("document.getElementById('m1').value='ne';document.getElementById('m1').dispatchEvent(new Event('change'))");g.wait_for_timeout(300)
+ print('нея/вера:',g.inner_text('#mres').replace('\n',' / ')[:200])
+ b.close()

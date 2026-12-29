@@ -1,0 +1,23 @@
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ c=b.new_context(viewport={'width':1280,'height':900});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
+ g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:300]))
+ g.goto('http://localhost:8123/index.html');g.wait_for_timeout(4500)
+ print('части',g.evaluate("[...document.querySelectorAll('.top a')].map(a=>a.textContent).join(' ')"))
+ g.click('#enter');g.wait_for_timeout(800);print('камера0',g.evaluate("WORLD.cam().map(v=>+v.toFixed(2))"))
+ g.evaluate("WORLD.orbit(1.1,.3);WORLD.sim(.2)");g.wait_for_timeout(600);print('камера1',g.evaluate("WORLD.cam().map(v=>+v.toFixed(2))"));g.screenshot(path='c1.png',timeout=60000)
+ # ходьба относительно камеры
+ g.evaluate("WORLD.tp(0,22)");g.evaluate("document.getElementById('cv').focus()")
+ g.keyboard.down('ArrowUp');g.evaluate("WORLD.sim(1.2)");g.keyboard.up('ArrowUp')
+ print('пошёл',g.evaluate("[+WORLD.Pn.x.toFixed(1),+WORLD.Pn.z.toFixed(1)]"))
+ g.evaluate("document.querySelector('#cam [data-c=l]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");g.evaluate("WORLD.sim(1)");g.evaluate("document.querySelector('#cam [data-c=l]').dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))")
+ print('кнопка',g.evaluate("WORLD.cam().map(v=>+v.toFixed(2))"))
+ g.screenshot(path='c2.png',timeout=60000)
+ g.click('#out');g.wait_for_timeout(400)
+ g.evaluate("document.getElementById('years').scrollIntoView()");g.wait_for_timeout(500)
+ g.evaluate("document.getElementById('ys').value=1941;document.getElementById('ys').dispatchEvent(new Event('input'))");g.wait_for_timeout(500);g.screenshot(path='c3.png',timeout=60000)
+ print('год',g.inner_text('#ypanel').replace('\n',' ')[:120])
+ g.evaluate("FAM.showTree('ma')");g.wait_for_timeout(800);g.evaluate("document.querySelector('#tale [data-ev]')?.click()");g.wait_for_timeout(900)
+ print('переход в год',g.inner_text('#yv'))
+ b.close()
