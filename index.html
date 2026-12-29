@@ -1616,6 +1616,7 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 
 <dialog id="covbig" aria-label="Обложка крупно"><div id="covslot"></div><button class="b" id="covx">Закрыть</button></dialog>
 <style>
+#howto{max-width:min(94vw,900px);padding:var(--sp3);border:0;border-radius:var(--r-l)}
 #auth{max-width:min(92vw,460px)}
 #auth form{display:block}
 #auth h3{margin:0 0 var(--sp3);font-size:19px;font-weight:600}
@@ -1625,6 +1626,10 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 #auth .way{margin-top:var(--sp4)}
 #auth-b{min-width:auto;padding:0 var(--sp3)}
 </style>
+<dialog id="howto" aria-label="Как пользоваться"><form method="dialog">
+<video id="howto-v" controls playsinline preload="none" style="width:100%;border-radius:var(--r-m);background:#000"></video>
+<div class="way"><button type="button" class="b" id="howto-x">Закрыть</button></div>
+</form></dialog>
 <dialog id="auth" aria-labelledby="auth-h"><form method="dialog"><h3 id="auth-h">Вход в семейную карту</h3>
 <div id="auth-step1">
 <p>Войдите через почту Google — это и будет ваш вход в семейную карту.</p>
@@ -2532,6 +2537,14 @@ function authFill(){const list=[...ids].filter(i=>P[i]).sort((a,b)=>P[a][5].loca
  const o='<option value="">— не из этой семьи —</option>'+list.map(i=>`<option value="${i}">${P[i][5]}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
  $('auth-mom').innerHTML=o;$('auth-dad').innerHTML=o;
  const p=SB.p;if(p){$('auth-name').value=p.name||'';$('auth-mom').value=p.mother||'';$('auth-dad').value=p.father||''}}
+function howto(){const n=document.querySelector('nav.top');if(!n||$('howto-b'))return;
+ const b=document.createElement('button');b.id='howto-b';b.type='button';b.className='b lang';b.textContent='Как пользоваться';
+ b.onclick=()=>{const l=(window.LANG||'ru');const v=$('howto-v');
+  v.src=(l==='lt'?'kaip-naudotis.mp4':l==='en'?'how-it-works.mp4':'how-it-works.mp4');
+  $('howto').showModal();v.play().catch(()=>{})};
+ n.appendChild(b);
+ $('howto-x').onclick=()=>{$('howto-v').pause();$('howto').close()};
+ $('howto').addEventListener('close',()=>$('howto-v').pause())}
 function authBtn(){const n=document.querySelector('nav.top');if(!n||$('auth-b'))return;
  const b=document.createElement('button');b.id='auth-b';b.type='button';b.className='b lang';
  b.onclick=()=>{authFill();const p=SB.p,on=!!(SB.s||p);$('auth-step1').hidden=on;$('auth-step2').hidden=!on;$('auth').showModal()};
@@ -2583,6 +2596,7 @@ function album(){const g=$('albgrid');if(!g)return;
  albumGuess()}
 album();
 try{meBar();applyMode()}catch(e){console.error('mebar',e)}
+try{howto()}catch(e){}
 try{authInit().then(()=>adminPanel())}catch(e){console.error('auth',e)}
 
 function spread(){PILE.forEach(applyRec);pile();if(sel)pick(sel);

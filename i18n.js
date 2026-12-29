@@ -1100,7 +1100,8 @@ window.I18N_DICT={
 "Добавлен при входе на сайт.":["Added when signing in to the site.", "Pridėtas prisijungiant prie svetainės."],
 "Записано и видно всем.":["Saved and visible to everyone.", "Įrašyta ir matoma visiems."],
 "Записано здесь; на сервер не ушло.":["Saved here; it did not reach the server.", "Įrašyta čia; į serverį nepateko."],
-"Записано. Станет общим, когда подключим базу.":["Saved. It becomes shared once the database is connected.", "Įrašyta. Taps bendra, kai prijungsime duomenų bazę."]};
+"Записано. Станет общим, когда подключим базу.":["Saved. It becomes shared once the database is connected.", "Įrašyta. Taps bendra, kai prijungsime duomenų bazę."],
+"Как пользоваться":["How it works", "Kaip naudotis"]};
 (function(){
 var L='ru';try{L=localStorage.getItem('lang')||'ru'}catch(e){}
 if(L==='lt'){}else if(L==='en'){}else L='ru';
