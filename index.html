@@ -2046,7 +2046,8 @@ function applyMode(){const t=$('tree');if(!t)return;
  const c=$('mecount');if(c)c.textContent=mine?`в вашей линии ${n} из ${ids.length}`:'';
  try{localStorage.setItem('me',ME);localStorage.setItem('mode',MODE)}catch(e){}}
 function meBar(){const s=$('mesel');if(!s)return;
- s.innerHTML=ids.filter(i=>P[i]).map(i=>`<option value="${i}"${i===ME?' selected':''}>${P[i][5]}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
+ const srt=[...ids].filter(i=>P[i]).sort((a,b)=>P[a][5].localeCompare(P[b][5],['ru','lt','en']));
+ s.innerHTML=srt.map(i=>`<option value="${i}"${i===ME?' selected':''}>${P[i][5]}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
  s.onchange=()=>{ME=s.value;applyMode();if(sel)pick(sel);if(typeof album==='function')album()};
  $('m-mine').onclick=()=>{MODE='mine';applyMode()};
  $('m-all').onclick=()=>{MODE='all';applyMode()}}
@@ -2265,7 +2266,7 @@ function pile(){const box=$('pilelist');if(!box)return;
   <span><time>${dt(n.created_at)}</time>${n.who?' · '+esc(n.who):''}${n.src?' · '+esc(n.src):''}</span>
   ${n.person?`<button class="b" data-go="${n.person}">Открыть на древе</button>`:''}</div>`}).join('')
   :'<div class="row"><b>Пока пусто</b><p>Будьте первым: нажмите «Добавить» и расскажите то, чего здесь нет.</p></div>'}
-const ordA=[...ids].sort((a,b)=>P[a][2]-P[b][2]||short(P[a][5]).localeCompare(short(P[b][5])));
+const ordA=[...ids].filter(i=>P[i]).sort((a,b)=>short(P[a][5]).localeCompare(short(P[b][5]),['ru','lt','en']));
 $('say-who2').innerHTML='<option value="">— человека нет в древе —</option>'+ordA.map(i=>`<option value="${i}">${short(P[i][5])}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
 /* догадка «кто на фото»: дата съёмки из файла, цвет снимка, кто в эти годы жил */
 function exifYear(f){return new Promise(res=>{const r=new FileReader();
@@ -2313,6 +2314,7 @@ function guessWho(info){const now=new Date().getFullYear();
  if(info.year&&info.year<2008){list=rankAt(info.year,6);sure=true;era=info.year}
  else if(old){list=rankAt(1955,3).concat(rankAt(1930,2),rankAt(now-5,1));era='старый'}
  else {list=rankAt(now-5,4).concat(rankAt(1980,2));era='недавний'}
+ const seen=new Set();list=list.filter(([i])=>!seen.has(i)&&seen.add(i));
  return {list,sure,era,year:info.year||(old?1955:now-5)}}
 function guessLine(g,info){const b=[];
  if(info.year&&info.year<2008)b.push(`по дате в файле — ${info.year} год`);
