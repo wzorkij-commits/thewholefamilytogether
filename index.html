@@ -1615,6 +1615,39 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 
 
 <dialog id="covbig" aria-label="Обложка крупно"><div id="covslot"></div><button class="b" id="covx">Закрыть</button></dialog>
+<style>
+#auth{max-width:min(92vw,460px)}
+#auth form{display:block}
+#auth h3{margin:0 0 var(--sp3);font-size:19px;font-weight:600}
+#auth p{color:var(--mute);font-size:14px;margin:0 0 var(--sp3)}
+#auth label{display:block;font-size:13px;color:var(--mute);margin:var(--sp3) 0 var(--sp1)}
+#auth input,#auth select{width:100%;min-height:44px;padding:0 var(--sp3);border:1px solid var(--hair);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+#auth .way{margin-top:var(--sp4)}
+#auth-b{min-width:auto;padding:0 var(--sp3)}
+</style>
+<dialog id="auth" aria-labelledby="auth-h"><form method="dialog"><h3 id="auth-h">Вход в семейную карту</h3>
+<div id="auth-step1">
+<p>Войдите через почту Google — это и будет ваш вход в семейную карту.</p>
+<div class="way"><button type="button" class="b main" id="auth-google">Войти через Google</button></div>
+<p class="or">или ссылкой на почту</p>
+<label for="auth-mail">Почта</label>
+<input id="auth-mail" type="email" autocomplete="email" placeholder="imya@gmail.com">
+<div class="way"><button type="button" class="b main" id="auth-go">Прислать ссылку</button><button type="button" class="b" id="auth-x">Отмена</button></div>
+<p id="auth-note" class="warn" hidden></p>
+</div>
+<div id="auth-step2" hidden>
+<p>Расскажите о себе — и карта покажет вашу линию.</p>
+<label for="auth-name">Как вас зовут</label>
+<input id="auth-name" maxlength="60" placeholder="Имя и фамилия">
+<label for="auth-mom">Кто ваша мама</label>
+<select id="auth-mom"></select>
+<label for="auth-dad">Кто ваш папа</label>
+<select id="auth-dad"></select>
+<label for="auth-inv">Код приглашения, если есть</label>
+<input id="auth-inv" maxlength="24" placeholder="Необязательно">
+<div class="way"><button type="button" class="b main" id="auth-save">Сохранить</button><button type="button" class="b" id="auth-out">Выйти из профиля</button></div>
+<p id="auth-note2" class="warn" hidden></p>
+</div></form></dialog>
 <dialog id="say" aria-labelledby="say-h"><h3 id="say-h">Добавить в семейную копилку</h3><form method="dialog" id="say-f">
 <p class="ynote" id="say-sub">Всё, что вы знаете: историю, дату, место, поправку, фотографию, запись голоса. Если человека нет в древе, выберите, рядом с кем он стоит, и впишите имя — он появится на древе, в мире и на карте.</p>
 <div class="fgrid">
@@ -1749,6 +1782,11 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 <h2>Семейная копилка</h2>
 <p>Сюда попадает всё, что присылают родные: истории, поправки, даты, фотографии. Записи видны всем и сразу появляются в карточке человека.</p>
 <div class="way"><button class="b main" id="addbtn">Добавить</button></div>
+<div id="admin" hidden>
+<h3>Кто просится в карту</h3>
+<div id="adminlist" class="rows"></div>
+<div class="way"><button type="button" class="b" id="inv-make">Создать приглашение</button><span id="inv-out"></span></div>
+</div>
 <div id="pilelist" class="rows"></div>
 </div></section>
 <style>
@@ -1778,7 +1816,7 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 <section class="w" id="world" aria-label="Трёхмерный мир семьи">
 <canvas id="cv" tabindex="0" aria-label="Мир семьи. Ходить: стрелки. Открыть историю: Enter. Все истории есть и в древе ниже."></canvas><div id="labs" aria-hidden="true"></div>
 <div class="start" id="start"><h2>Трёхмерный мир семьи</h2><p>Прогуляйтесь по местам, где жила ваша семья. Встречайте родных, слушайте их истории и ищите находки.</p><button class="b" id="enter">Войти в мир</button> <button class="b" id="tourb">Смотреть тур</button></div>
-<div class="hud"><div class="tl"><button class="b" id="bp" aria-expanded="false">Места</button><button class="b" id="fs">На весь экран</button><button class="b" id="arch" aria-expanded="false">Архив</button><button class="b" id="out">Выйти</button><span class="score" id="score" role="status"></span></div>
+<div class="hud"><div class="tl"><button class="b" id="bp" aria-expanded="false">Места</button><button class="b" id="fs">На весь экран</button><button class="b" id="arch" aria-expanded="false">Архив</button><button class="b" id="out">Выйти из профиля</button><span class="score" id="score" role="status"></span></div>
 <canvas id="mini" width="284" height="208" aria-hidden="true"></canvas><div id="where" aria-live="polite"></div><div id="places" hidden></div><div id="archive" hidden aria-label="Архив находок"></div>
 <div id="wy" role="group" aria-label="Год в мире"><input type="range" id="wys" min="1800" max="2026" step="1" value="1941" aria-label="Год"><span id="wyv" role="status">Все годы</span><button class="b" id="wyall" aria-pressed="true">Все</button></div>
 <div id="cam" role="group" aria-label="Камера"><button class="b" data-c="u" aria-label="Камера выше">▲</button><div><button class="b" data-c="l" aria-label="Повернуть влево">◀</button><button class="b" data-c="r" aria-label="Повернуть вправо">▶</button></div><button class="b" data-c="d" aria-label="Камера ниже">▼</button></div>
@@ -2426,13 +2464,126 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-guess]');i
  p.who=who;MYPH[fid]=who;try{localStorage.setItem('myph',JSON.stringify(MYPH))}catch(err){}
  (DOC[who]=DOC[who]||[]).push([fid,p.cap||'Семейная фотография']);
  album();if(sel)pick(sel);
+ if(SB.on()){const prof=SB.p||{};
+  fetch(SUPA.url+'/rest/v1/'+SUPA.table,{method:'POST',headers:SB.head(),body:JSON.stringify({
+   person:who,text:`На фотографии ${PH.indexOf(p)+1} — ${P[who][5]}.`,photo:fid,
+   who:prof.name||SB.mail||'',src:'подпись к фотографии на сайте'})})
+  .then(r=>{const b=$('g-'+fid);if(b)b.innerHTML=r.ok?'<p>Записано и видно всем.</p>':'<p>Записано здесь; на сервер не ушло.</p>'})
+  .catch(()=>{const b=$('g-'+fid);if(b)b.innerHTML='<p>Записано здесь; на сервер не ушло.</p>'})}
+ else{const b=$('g-'+fid);if(b)b.innerHTML='<p>Записано. Станет общим, когда подключим базу.</p>'}
 });
+/* вход по ссылке на почту и профиль: кто вы и кто ваши родители */
+const SB={
+ get s(){try{return JSON.parse(localStorage.getItem('sb')||'null')}catch(e){return null}},
+ set s(v){try{v?localStorage.setItem('sb',JSON.stringify(v)):localStorage.removeItem('sb')}catch(e){}},
+ get p(){try{return JSON.parse(localStorage.getItem('prof')||'null')}catch(e){return null}},
+ set p(v){try{v?localStorage.setItem('prof',JSON.stringify(v)):localStorage.removeItem('prof')}catch(e){}},
+ on(){return !!(SUPA.url&&SUPA.key)},
+ head(){const h={apikey:SUPA.key,'Content-Type':'application/json'};const s=SB.s;if(s&&s.access_token)h.Authorization='Bearer '+s.access_token;return h},
+ async link(mail){if(!SB.on()){SB.s={local:true,email:mail};return 'local'}
+  const r=await fetch(SUPA.url+'/auth/v1/otp',{method:'POST',headers:SB.head(),
+   body:JSON.stringify({email:mail,create_user:true,options:{email_redirect_to:location.origin+location.pathname}})});
+  if(!r.ok)throw new Error(await r.text());return 'sent'},
+ async load(){ /* токен из ссылки */
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('access_token')){SB.s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token')};
+   history.replaceState(null,'',location.pathname+location.search)}
+  if(!SB.on()||!SB.s||SB.s.local)return SB.p;
+  try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:SB.head()});if(!r.ok)return SB.p;
+   const u=await r.json();SB.uid=u.id;SB.mail=u.email;
+   const q=await fetch(`${SUPA.url}/rest/v1/profiles?select=*&id=eq.${u.id}`,{headers:SB.head()});
+   const a=q.ok?await q.json():[];if(a[0]){SB.p=a[0];return a[0]}}catch(e){}
+  return SB.p},
+ google(){if(!SB.on())return false;
+  location.href=`${SUPA.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin+location.pathname)}`;return true},
+ async invite(code){if(!SB.on()||!code)return false;
+  try{const r=await fetch(`${SUPA.url}/rest/v1/invites?select=code&code=eq.${encodeURIComponent(code)}`,{headers:SB.head()});
+   const a=r.ok?await r.json():[];return !!a.length}catch(e){return false}},
+ async newInvite(note){const code=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6);
+  if(SB.on()){try{await fetch(SUPA.url+'/rest/v1/invites',{method:'POST',headers:SB.head(),body:JSON.stringify({code,note:note||'',created_by:SB.mail||''})})}catch(e){}}
+  return location.origin+location.pathname+'?invite='+code},
+ async pending(){if(!SB.on())return [];
+  try{const r=await fetch(`${SUPA.url}/rest/v1/profiles?select=id,name,email,mother,father,status&status=eq.pending`,{headers:SB.head()});
+   return r.ok?await r.json():[]}catch(e){return []}},
+ async decide(id,ok){if(!SB.on())return;
+  try{await fetch(`${SUPA.url}/rest/v1/profiles?id=eq.${id}`,{method:'PATCH',headers:SB.head(),body:JSON.stringify({status:ok?'approved':'refused'})})}catch(e){}},
+ async save(p){SB.p=p;
+  if(!SB.on()||!SB.s||SB.s.local)return true;
+  const r=await fetch(SUPA.url+'/rest/v1/profiles',{method:'POST',headers:Object.assign(SB.head(),{Prefer:'resolution=merge-duplicates'}),
+   body:JSON.stringify(Object.assign({id:SB.uid,email:SB.mail},p))});
+  return r.ok},
+ out(){SB.s=null;SB.p=null;try{localStorage.removeItem('me');localStorage.removeItem('mode')}catch(e){};location.reload()}};
+function profileNode(p){ /* человек из профиля становится узлом древа */
+ if(p.person&&P[p.person])return p.person;
+ const id=p.id||('u'+Math.abs([...(p.name||'')+(p.email||'')].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)).toString(36).slice(0,6));
+ if(P[id])return id;
+ const par=[p.mother,p.father].filter(i=>P[i]);
+ if(!par.length)return 'you';
+ const row=P[par[0]],y=Math.min(2010,(row[2]||1700)+145);
+ let x=row[1];const busy=new Set(ids.filter(i=>P[i]&&P[i][2]===y).map(i=>P[i][1]));
+ for(let d=0;d<30&&busy.has(x);d++)x=row[1]+(d%2?-1:1)*95*Math.ceil((d+1)/2);
+ P[id]=[row[0],x,y,par.join(' '),'you',p.name||'Вы','','',p.about||'Добавлен при входе на сайт.','',''];
+ ids.push(id);PAR[id]=par;for(const q of par)(KID[q]=KID[q]||[]).push(id);
+ for(const q of par){(G[id]=G[id]||[]).push(q);(G[q]=G[q]||[]).push(id)}
+ try{treeNode(id,par[0])}catch(e){}
+ try{window.WORLD&&WORLD.addPerson&&WORLD.addPerson(id,'gl')}catch(e){}
+ return id}
+function authFill(){const list=[...ids].filter(i=>P[i]).sort((a,b)=>P[a][5].localeCompare(P[b][5],['ru','lt','en']));
+ const o='<option value="">— не из этой семьи —</option>'+list.map(i=>`<option value="${i}">${P[i][5]}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
+ $('auth-mom').innerHTML=o;$('auth-dad').innerHTML=o;
+ const p=SB.p;if(p){$('auth-name').value=p.name||'';$('auth-mom').value=p.mother||'';$('auth-dad').value=p.father||''}}
+function authBtn(){const n=document.querySelector('nav.top');if(!n||$('auth-b'))return;
+ const b=document.createElement('button');b.id='auth-b';b.type='button';b.className='b lang';
+ b.onclick=()=>{authFill();const p=SB.p,on=!!(SB.s||p);$('auth-step1').hidden=on;$('auth-step2').hidden=!on;$('auth').showModal()};
+ n.appendChild(b);authName()}
+function authName(){const b=$('auth-b');if(!b)return;const p=SB.p;
+ b.textContent=p&&p.name?short(p.name):'Войти';b.setAttribute('aria-label',p&&p.name?'Ваш профиль: '+p.name:'Войти')}
+async function authInit(){
+ const p=await SB.load();authBtn();
+ if(p){const id=profileNode(p);if(P[id]){ME=id;MODE=MODE||'mine';meBar();applyMode();if(sel)pick(sel)}authName()}
+ $('auth-go').onclick=async()=>{const m=$('auth-mail').value.trim();const n=$('auth-note');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){n.textContent='Проверьте адрес почты.';n.hidden=false;return}
+  n.hidden=true;$('auth-go').disabled=true;
+  try{const r=await SB.link(m);
+   if(r==='sent'){n.textContent='Письмо отправлено. Откройте ссылку из него — и вернётесь сюда уже со входом.';n.hidden=false}
+   else{$('auth-step1').hidden=true;$('auth-step2').hidden=false;authFill()}}
+  catch(e){n.textContent='Не получилось отправить письмо. Попробуйте ещё раз.';n.hidden=false}
+  $('auth-go').disabled=false};
+ $('auth-x').onclick=()=>$('auth').close();
+ $('auth-out').onclick=()=>SB.out();
+ $('auth-google').onclick=()=>{if(!SB.google()){const n=$('auth-note');n.textContent='Общая база ещё не подключена — пока вход работает только на этом устройстве.';n.hidden=false;$('auth-step1').hidden=true;$('auth-step2').hidden=false;authFill()}};
+ const inv=new URLSearchParams(location.search).get('invite');if(inv&&$('auth-inv'))$('auth-inv').value=inv;
+ $('auth-save').onclick=async()=>{const p={name:$('auth-name').value.trim(),mother:$('auth-mom').value,father:$('auth-dad').value,invite:($('auth-inv')?$('auth-inv').value:'').trim()};
+  const n=$('auth-note2');if(!p.name){n.textContent='Впишите, как вас зовут.';n.hidden=false;return}
+  if(!p.mother&&!p.father){n.textContent='Выберите хотя бы одного родителя из семьи.';n.hidden=false;return}
+  n.hidden=true;$('auth-save').disabled=true;
+  p.status=(await SB.invite(p.invite))?'approved':(SB.on()?'pending':'approved');p.email=SB.mail||'';
+  try{await SB.save(p)}catch(e){}
+  if(p.status==='pending'){n.textContent='Заявка отправлена. Карта открыта, а ваши записи увидят все, как только Василий подтвердит.';n.hidden=false}
+  $('auth-save').disabled=false;
+  const id=profileNode(p);if(P[id]){ME=id;MODE='mine';meBar();applyMode();pick(id,1)}
+  authName();$('auth').close()}}
+const OWNER='wzorkij@gmail.com';
+async function adminPanel(){const box=$('admin');if(!box)return;
+ const own=(SB.mail||'').toLowerCase()===OWNER;box.hidden=!own;if(!own)return;
+ const list=await SB.pending();
+ $('adminlist').innerHTML=list.length?list.map(p=>`<div class="row"><b>${esc(p.name||'без имени')}</b><span>${esc(p.email||'')}</span>
+  <span>${p.mother&&P[p.mother]?'мама: '+short(P[p.mother][5]):''} ${p.father&&P[p.father]?'папа: '+short(P[p.father][5]):''}</span>
+  <span class="way"><button type="button" class="b" data-ok="${p.id}">Принять</button><button type="button" class="b" data-no="${p.id}">Отклонить</button></span></div>`).join('')
+  :'<p>Заявок нет.</p>';
+ $('inv-make').onclick=async()=>{const url=await SB.newInvite('');
+  $('inv-out').innerHTML=`<code>${esc(url)}</code> <button type="button" class="b" data-copy="${esc(url)}">Скопировать</button>`};
+ $('adminlist').onclick=async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
+  if(!ok&&!no)return;await SB.decide((ok||no).dataset.ok||(ok||no).dataset.no,!!ok);adminPanel()}}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(!c)return;
+ navigator.clipboard?.writeText(c.dataset.copy);c.textContent='Скопировано'});
 
 function album(){const g=$('albgrid');if(!g)return;
  g.innerHTML=PH.map((p,k)=>`<figure class="albc" data-img="${p.f}" role="button" tabindex="0" aria-label="Фотография ${k+1}${p.cap?': '+p.cap:''}"><img src="${p.f}.jpg" loading="lazy" alt="${p.cap||'Семейная фотография '+(k+1)}"><figcaption><b>${k+1}</b><span>${p.who&&P[p.who]?short(P[p.who][5]):(p.cap||'Кто здесь?')}</span></figcaption></figure><div class="guess-box" id="g-${p.f}" hidden></div>`).join('');
  albumGuess()}
 album();
 try{meBar();applyMode()}catch(e){console.error('mebar',e)}
+try{authInit().then(()=>adminPanel())}catch(e){console.error('auth',e)}
 
 function spread(){PILE.forEach(applyRec);pile();if(sel)pick(sel);
  if(typeof YEAR!=='undefined'&&YEAR)year(YEAR);
@@ -2460,7 +2611,7 @@ $('cut').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   $('tab-age').setAttribute('aria-selected',String(on));$('tab-meet').setAttribute('aria-selected',String(!on));
   $('pane-age').hidden=!on;$('pane-meet').hidden=on}};
 /* пересечения */
-const ord=[...ids].sort((a,b)=>P[a][2]-P[b][2]||short(P[a][5]).localeCompare(short(P[b][5])));
+const ord=[...ids].filter(i=>P[i]).sort((a,b)=>short(P[a][5]).localeCompare(short(P[b][5]),['ru','lt','en']));
 const opts=ord.map(i=>`<option value="${i}">${short(P[i][5])}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
 $('m1').innerHTML=opts;$('m2').innerHTML=opts;$('m1').value='ma';$('m2').value='ve';
 function meet(){const a=$('m1').value,b=$('m2').value;const box=$('mres');

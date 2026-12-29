@@ -51,3 +51,40 @@ create policy "media upload for all" on storage.objects for insert to anon with 
 
 -- Менять и удалять чужое нельзя: политик update и delete для anon нет.
 -- Чистить записи и файлы можно в панели Supabase.
+
+-- ── Профили и приглашения ──────────────────────────────────────────────
+create table if not exists profiles (
+  id uuid primary key references auth.users on delete cascade,
+  email text,
+  name text not null check (char_length(name) between 2 and 80),
+  mother text, father text,
+  invite text,
+  status text not null default 'pending' check (status in ('pending','approved','refused')),
+  lang text default 'ru',
+  created_at timestamptz default now()
+);
+alter table profiles enable row level security;
+create policy "свой профиль видно" on profiles for select using (auth.uid() = id);
+create policy "свой профиль создаётся" on profiles for insert with check (auth.uid() = id);
+create policy "свой профиль правится" on profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+-- хозяин карты видит и решает по всем
+create policy "хозяин видит всех" on profiles for select
+  using (auth.jwt()->>'email' = 'wzorkij@gmail.com');
+create policy "хозяин решает" on profiles for update
+  using (auth.jwt()->>'email' = 'wzorkij@gmail.com');
+
+create table if not exists invites (
+  code text primary key,
+  note text,
+  created_by text,
+  used_by uuid,
+  created_at timestamptz default now()
+);
+alter table invites enable row level security;
+create policy "код проверяет любой вошедший" on invites for select using (auth.role() = 'authenticated');
+create policy "приглашения создаёт хозяин" on invites for insert
+  with check (auth.jwt()->>'email' = 'wzorkij@gmail.com');
+
+-- записи в копилке: подтверждённые видны всем
+alter table notes add column if not exists author uuid;
+alter table notes add column if not exists ok boolean default false;
