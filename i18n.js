@@ -130,7 +130,7 @@ window.I18N_DICT={
 "Младшая из трёх сестёр. Две старшие стали актрисами, а она выбрала авиацию.":["The youngest of three sisters. The two elder ones became actresses; she chose aviation.", "Jauniausia iš trijų seserų. Dvi vyresnės tapo aktorėmis, o ji pasirinko aviaciją."],
 "Где и на чём она летала, пока неизвестно.":["Where she flew, and what she flew, is not known yet.", "Kur ir kuo ji skraidė, kol kas nežinoma."],
 "Алёна":["Alyona", "Aliona"],
-"Двоюродная тётя":["First cousin once removed", "Mamos pusseserė"],
+"Двоюродная тётя":["First cousin once removed", "Mamos ar tėvo pusseserė"],
 "Дочь Петра Зоркого, двоюродная сестра вашей мамы. Мать четверых детей.":["Daughter of Pyotr Zorky, your mother’s cousin. Mother of four children.", "Piotro Zorkio duktė, jūsų mamos pusseserė. Keturių vaikų motina."],
 "Со слов семьи.":["As told by the family.", "Pasak šeimos."],
 "Александр Гофман":["Alexander Gofman", "Aleksandras Gofmanas"],
@@ -1030,7 +1030,43 @@ window.I18N_DICT={
 "Фотографии":["Photographs", "Nuotraukos"],
 "Снимки из семейного архива. Нажмите на любой, чтобы рассмотреть. Под каждым стоит номер: скажите, кто на нём, — и фотография появится в карточке человека.":["Pictures from the family archive. Tap any of them to look closer. Each has a number: say who is in it, and the photograph will appear in that person’s card.", "Nuotraukos iš šeimos archyvo. Spustelėkite bet kurią, kad apžiūrėtumėte. Po kiekviena – numeris: pasakykite, kas joje, ir nuotrauka atsiras to žmogaus kortelėje."],
 "Кто здесь?":["Who is this?", "Kas čia?"],
-"Семейная фотография":["A family photograph", "Šeimos nuotrauka"]};
+"Семейная фотография":["A family photograph", "Šeimos nuotrauka"],
+"Чья история":["Whose story", "Kieno istorija"],
+"Моя история":["My story", "Mano istorija"],
+"Вся картинка":["The whole picture", "Visas vaizdas"],
+"Это вы":["This is you", "Tai jūs"],
+"Мать":["Mother", "Motina"],
+"Отец":["Father", "Tėvas"],
+"Бабушка":["Grandmother", "Senelė"],
+"Дед":["Grandfather", "Senelis"],
+"Дочь":["Daughter", "Duktė"],
+"Сын":["Son", "Sūnus"],
+"Внучка":["Granddaughter", "Anūkė"],
+"Внук":["Grandson", "Anūkas"],
+"Правнучка":["Great-granddaughter", "Proanūkė"],
+"Правнук":["Great-grandson", "Proanūkis"],
+"Праправнучка":["Great-great-granddaughter", "Proproanūkė"],
+"Праправнук":["Great-great-grandson", "Proproanūkis"],
+"Сестра":["Sister", "Sesuo"],
+"Брат":["Brother", "Brolis"],
+"Двоюродный брат":["Cousin", "Pusbrolis"],
+"Четвероюродная сестра":["Third cousin", "Trečios eilės pusseserė"],
+"Четвероюродный брат":["Third cousin", "Trečios eilės pusbrolis"],
+"Дядя":["Uncle", "Dėdė"],
+"Двоюродный дядя":["First cousin once removed", "Mamos ar tėvo pusbrolis"],
+"Троюродная бабушка":["Great-aunt, more distant", "Tolimesnė senelės sesuo"],
+"Троюродный дед":["Great-uncle, more distant", "Tolimesnis senelio brolis"],
+"Двоюродная прабабушка":["Great-great-aunt", "Prosenelės sesuo"],
+"Двоюродный прадед":["Great-great-uncle", "Prosenelio brolis"],
+"Племянник":["Nephew", "Sūnėnas"],
+"Племянница":["Niece", "Dukterėčia"],
+"Двоюродный племянник":["Cousin’s son", "Pusbrolio sūnus"],
+"Двоюродная племянница":["Cousin’s daughter", "Pusbrolio duktė"],
+"Внучатый племянник":["Great-nephew", "Sūnėno sūnus"],
+"Внучатая племянница":["Great-niece", "Sūnėno duktė"],
+"Муж":["Husband", "Vyras"],
+"Жена":["Wife", "Žmona"],
+"Родня по браку":["Related by marriage", "Giminė per santuoką"]};
 (function(){
 var L='ru';try{L=localStorage.getItem('lang')||'ru'}catch(e){}
 if(L==='lt'){}else if(L==='en'){}else L='ru';
@@ -1051,6 +1087,10 @@ function plu(n,a,b,c){return n%10===1&&n%100!==11?a:([2,3,4,5,6,7,8,9].indexOf(n
 var people=L==='en'?function(n){return n+(n===1?' person':' people')}:function(n){return n+' '+plu(n,'žmogus','žmonės','žmonių')};
 var yrs=L==='en'?function(n){return n+(n===1?' year':' years')}:function(n){return n+' m.'};
 var RU=[
+
+ [/^в вашей линии (\d+) из (\d+)$/,L==='en'?'your line: $1 of $2':'jūsų linijoje $1 iš $2'],
+ [/^Предок в (\d+)-м поколении$/,L==='en'?'Ancestor $1 generations back':'$1-os kartos protėvis'],
+ [/^Потомок в (\d+)-м поколении$/,L==='en'?'Descendant $1 generations on':'$1-os kartos palikuonis'],
  [/в мире (\d+) (?:человека|человек|людей)/,function(m,n){return L==='en'?'in the world: '+people(+n):'pasaulyje: '+people(+n)}],
  [/у (\d+) возраст примерный/,function(m,n){return L==='en'?n+' with an approximate age':n+' – amžius apytikslis'}],
 

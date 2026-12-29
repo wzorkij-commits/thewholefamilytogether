@@ -1565,8 +1565,28 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 <p class="inst" id="inst" hidden></p>
 </div></header>
 <section class="hero" id="tree-sec"><div>
+<style>
+.mebar{display:flex;flex-wrap:wrap;gap:var(--sp2);align-items:center;margin:var(--sp4) 0 0}
+.mebar label{font-size:14px;color:var(--mute)}
+.mebar select{min-height:44px;padding:0 var(--sp3);border:1px solid var(--hair);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:inherit;font-size:15px;max-width:min(60vw,320px)}
+.mebar .seg{display:flex;gap:2px;padding:2px;border:1px solid var(--hair);border-radius:var(--r-pill)}
+.mebar .seg .b{min-height:38px;border:0;background:transparent;color:var(--mute);font-size:14px}
+.mebar .seg .b.on{background:var(--tile);color:var(--accent)}
+#mecount{font-size:14px;color:var(--mute)}
+.tree .who.away{opacity:.16}
+.tree.mine .br path{opacity:.35}
+</style>
 <h2 id="tree-h">Древо</h2>
-<p>Нажмите на любого родственника: загорится путь от него к вам и откроется его история. Поколения идут сверху вниз, древо листается вбок.</p><div class="way" role="group" aria-label="Перейти к ветви"><button class="b" data-j="600">Лускины</button><button class="b" data-j="1150">Гудковы и вы</button><button class="b" data-j="1620">Зоркие</button><button class="b" data-j="2150">Купстасы</button></div>
+<p>Нажмите на любого родственника: загорится путь от него к вам и откроется его история. Поколения идут сверху вниз, древо листается вбок.</p>
+<div class="mebar">
+<label for="mesel">Чья история</label>
+<select id="mesel" aria-label="Чья история"></select>
+<span class="seg" role="group" aria-label="Что показывать">
+<button type="button" class="b" id="m-mine">Моя история</button>
+<button type="button" class="b on" id="m-all" aria-pressed="true">Вся картинка</button>
+</span>
+<span id="mecount"></span>
+</div><div class="way" role="group" aria-label="Перейти к ветви"><button class="b" data-j="600">Лускины</button><button class="b" data-j="1150">Гудковы и вы</button><button class="b" data-j="1620">Зоркие</button><button class="b" data-j="2150">Купстасы</button></div>
 <div class="key"><span class="gu">Гудковы</span><span class="l">Лускины, Капланы, Шульманы, Свердлины</span><span class="z">Зоркие</span><span class="k">Купстасы</span><span class="s">Супруги родственников</span><span class="q">Нужно проверить или имя неизвестно</span></div>
 <div class="ctl tyc"><input type="range" id="tys" min="1800" max="2026" step="1" value="1941" aria-label="Год на древе"><span id="tyv" role="status">Все годы</span><button class="b" id="tyall" aria-pressed="true">Все</button></div>
 <div class="wood" id="wood"><nav class="tree" id="tree" aria-label="Родословное древо"></nav></div>
@@ -1601,6 +1621,7 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 <label for="say-who2">Кого это касается</label>
 <select id="say-who2"></select>
 <label for="say-new" id="say-newl">Имя, если человека нет в древе</label>
+<div id="say-guess" hidden></div>
 <input id="say-new" maxlength="60" placeholder="Например, Казимерас Купстас">
 <label for="say-years">Годы</label>
 <input id="say-years" maxlength="30" placeholder="1898–1964 или род. 1950">
@@ -1741,6 +1762,13 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 .albc:hover{border-color:var(--bor)}
 .albc:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:700px){.albgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+</style>
+<style>
+.guess-box,.guess{margin-top:var(--sp2)}
+.guess p{font-size:13px;color:var(--mute);margin:0 0 var(--sp2)}
+.guess .b{min-height:36px;font-size:13px}
+#say-guess{margin:var(--sp2) 0}
+.albc figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <section class="alb" id="album"><div>
 <h2>Фотографии</h2>
@@ -1960,15 +1988,77 @@ for(const[p,u]of Object.entries(U)){for(const k of u.a)limb(k,'~'+p,P[k][1],P[k]
 const short=n=>n.replace(/^(Дмитрий \S+) Гудков$/,'$1').replace('Дробните-','').replace('Шлёма (Соломон)','Соломон').replace('Лея (Елизавета)','Лея').replace('Кристина Далия','Кристина').replace('-старший',' старший').replace('Отец Льва Шульмана','Отец Шульмана').replace('Юстинас Ванцявичюс','Юстинас').replace('Александрас Ванцявичюс','Александрас');
 $('tree').innerHTML=`<svg class="br" viewBox="0 0 2900 2010" aria-hidden="true">${br}${lv}</svg>`+[...ids].sort((a,b)=>P[a][2]-P[b][2]||P[a][1]-P[b][1]).map(i=>{const[c,x,y,,ic,n,d,,,,w]=P[i];
  return `<button class="who ${c} ${w&&!soft.includes(i)&&i!=='ver'&&i!=='mis'?'q':''}" id="p-${i}" data-i="${i}" aria-pressed="false" style="left:${x/29}%;top:${y/20.1}%"><i><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg></i><b>${short(n)}</b>${d?`<small>${d}</small>`:''}</button>`}).join('');
-function path(i){const from={[i]:0},q=[i];for(const a of q){if(a==='you')break;for(const b of G[a]||[])if(!(b in from)){from[b]=a;q.push(b)}}const r=[];for(let a='you';a;a=from[a])r.push(a);return r}
+/* чья история: выбор человека, от которого считается родство */
+let ME=(()=>{try{return localStorage.getItem('me')||'you'}catch(e){return 'you'}})();
+let MODE=(()=>{try{return localStorage.getItem('mode')||'all'}catch(e){return 'all'}})();
+const PAR={},KID={},PARTNER={};
+function kinBuild(){for(const i of Object.keys(P)){PAR[i]=(P[i][3]||'').split(' ').filter(Boolean)}
+ for(const i in PAR)for(const p of PAR[i]){(KID[p]=KID[p]||[]).push(i)}
+ for(const i in PAR){const p=PAR[i];if(p.length===2){(PARTNER[p[0]]=PARTNER[p[0]]||[]).push(p[1]);(PARTNER[p[1]]=PARTNER[p[1]]||[]).push(p[0])}}}
+kinBuild();
+const upMap=x=>{const m={[x]:0},q=[x];for(const a of q)for(const p of PAR[a]||[])if(!(p in m)){m[p]=m[a]+1;q.push(p)}return m};
+const downMap=x=>{const m={[x]:0},q=[x];for(const a of q)for(const k of KID[a]||[])if(!(k in m)){m[k]=m[a]+1;q.push(k)}return m};
+const CO={2:'двоюродн',3:'троюродн',4:'четвероюродн',5:'пятиюродн',6:'шестиюродн'};
+const ый=f=>f?'ая':'ый';
+function relOf(i,me){
+ if(!P[i]||!P[me])return '';
+ if(i===me)return 'Это вы';
+ const f=fem(i),A=upMap(me),B=upMap(i),D=downMap(me);
+ if(A[i]!==undefined){const d=A[i];
+  if(d===1)return f?'Мать':'Отец';
+  if(d===2)return f?'Бабушка':'Дед';
+  if(d===3)return f?'Прабабушка':'Прадед';
+  if(d===4)return f?'Прапрабабушка':'Прапрадед';
+  if(d===5)return f?'Прапрапрабабушка':'Прапрапрадед';
+  return `Предок в ${d}-м поколении`}
+ if(D[i]!==undefined){const d=D[i];
+  if(d===1)return f?'Дочь':'Сын';
+  if(d===2)return f?'Внучка':'Внук';
+  if(d===3)return f?'Правнучка':'Правнук';
+  if(d===4)return f?'Праправнучка':'Праправнук';
+  return `Потомок в ${d}-м поколении`}
+ let a=99,b=99;
+ for(const k in A)if(k in B&&A[k]+B[k]<a+b){a=A[k];b=B[k]}
+ if(a<99){
+  if(a===1&&b===1)return f?'Сестра':'Брат';
+  if(a===b){const p=a,w=CO[p]?CO[p]+ый(f)+' ':'дальн'+ый(f)+' ';return (w+(f?'сестра':'брат')).replace(/^./,m=>m.toUpperCase())}
+  if(a>b){const k=a-b,p=k===1?b:b+1,w=p>1?(CO[p]?CO[p]+ый(f)+' ':'дальн'+ый(f)+' '):'';
+   const base=k===1?(f?'тётя':'дядя'):k===2?(f?'бабушка':'дед'):k===3?(f?'прабабушка':'прадед'):(f?'прапрабабушка':'прапрадед');
+   return (w+base).replace(/^./,m=>m.toUpperCase())}
+  {const k=b-a,p=a,w=p>1?(CO[p]?CO[p]+ый(f)+' ':'дальн'+ый(f)+' '):'',g=k===2?'внучат'+(f?'ая ':'ый '):k>=3?'правнучат'+(f?'ая ':'ый '):'';
+   return (w+g+(f?'племянница':'племянник')).replace(/^./,m=>m.toUpperCase())}}
+ if((PARTNER[me]||[]).includes(i))return f?'Жена':'Муж';
+ return 'Родня по браку'}
+function myLine(me){const s=new Set([me]);
+ for(const k in upMap(me))s.add(k);
+ for(const k in downMap(me))s.add(k);
+ for(const p of PAR[me]||[])for(const k of KID[p]||[])s.add(k);
+ for(const k of [...s])for(const p of PARTNER[k]||[])s.add(p);
+ for(const k of [...s])for(const c of KID[k]||[])if((PAR[c]||[]).some(x=>s.has(x)))s.add(c);
+ return s}
+function applyMode(){const t=$('tree');if(!t)return;
+ const mine=MODE==='mine',L=mine?myLine(ME):null;
+ t.classList.toggle('mine',mine);
+ let n=0;
+ for(const e of t.querySelectorAll('button.who')){const on=!mine||L.has(e.dataset.i);e.classList.toggle('away',!on);if(on)n++}
+ $('m-mine')?.classList.toggle('on',mine);$('m-all')?.classList.toggle('on',!mine);
+ $('m-mine')?.setAttribute('aria-pressed',mine);$('m-all')?.setAttribute('aria-pressed',!mine);
+ const c=$('mecount');if(c)c.textContent=mine?`в вашей линии ${n} из ${ids.length}`:'';
+ try{localStorage.setItem('me',ME);localStorage.setItem('mode',MODE)}catch(e){}}
+function meBar(){const s=$('mesel');if(!s)return;
+ s.innerHTML=ids.filter(i=>P[i]).map(i=>`<option value="${i}"${i===ME?' selected':''}>${P[i][5]}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
+ s.onchange=()=>{ME=s.value;applyMode();if(sel)pick(sel);if(typeof album==='function')album()};
+ $('m-mine').onclick=()=>{MODE='mine';applyMode()};
+ $('m-all').onclick=()=>{MODE='all';applyMode()}}
+function path(i,me){me=me||ME;const from={[i]:0},q=[i];for(const a of q){if(a===me)break;for(const b of G[a]||[])if(!(b in from)){from[b]=a;q.push(b)}}const r=[];for(let a=me;a;a=from[a])r.push(a);return r}
 let sel='';
 function shut(){const b=$('p-'+sel);sel='';$('tale').hidden=true;$('tree').classList.remove('pick');for(const e of $('tree').querySelectorAll('.on'))e.classList.remove('on');for(const e of $('tree').querySelectorAll('button'))e.setAttribute('aria-pressed','false');b?.focus({preventScroll:true})}
-function pick(i,see){sel=i;const[c,,,,,n,d,r,t,s,w]=P[i],pt=path(i),on=new Set(pt),ed=new Set;pt.forEach((a,k)=>{if(k){ed.add(a+'|'+pt[k-1]);ed.add(pt[k-1]+'|'+a)}});
- $('tree').classList.toggle('pick',i!=='you');
- for(const e of $('tree').querySelectorAll('[data-e]'))e.classList.toggle('on',i!=='you'&&ed.has(e.dataset.e));
+function pick(i,see){sel=i;const[c,,,,,n,d,r0,t,s,w]=P[i],r=ME==='you'?r0:(relOf(i,ME)||r0),pt=path(i),on=new Set(pt),ed=new Set;pt.forEach((a,k)=>{if(k){ed.add(a+'|'+pt[k-1]);ed.add(pt[k-1]+'|'+a)}});
+ $('tree').classList.toggle('pick',i!==ME);
+ for(const e of $('tree').querySelectorAll('[data-e]'))e.classList.toggle('on',i!==ME&&ed.has(e.dataset.e));
  for(const e of $('tree').querySelectorAll('button')){e.classList.toggle('on',on.has(e.dataset.i));e.setAttribute('aria-pressed',e.dataset.i===i)}
  const T=$('tale'),ev=E.findIndex(e=>e[7]?.split(' ')[0]===i);T.className='tale '+c;T.hidden=false;T.scrollTop=0;
- T.innerHTML=`<header><h3>${n}</h3>${d?`<span>${d}</span>`:''}<span>${r}</span></header><div><p>${t}</p>${MORE[i]?`<ul class="more">${MORE[i].map(q=>`<li>${q}</li>`).join('')}</ul>`:''}${docs(i)}${w?`<p class="warn">${w}</p>`:''}<div class="way">${ev>=0?`<button class="b" data-ev="${ev}">Показать в линейке века</button>`:''}<button class="b" data-w="${i}">Найти в мире</button><button class="b" data-trk="${i}">Пройти путь</button>${s?`<span>Источник: ${s.split(' ').map(q=>`<a href="${esc(S[q][0])}">${S[q][1]}</a>`).join(', ')}</span>`:''}</div>${i!=='you'?`<div class="way" role="group" aria-label="Путь родства">${pt.filter(a=>a[0]!=='~').map(a=>`<button class="b" data-go="${a}" ${a===i?'aria-current="true"':''}>${short(P[a][5])}</button>`).join('<span aria-hidden="true">→</span>')}</div>`:''}${notesHTML(i)}<div class="kin">${kin(i).map(([t,a])=>`<div><b>${t}</b>${a.map(k=>`<button class="b" data-go="${k}">${short(P[k][5])}</button>`).join('')}</div>`).join('')}</div></div><button class="b x" aria-label="Закрыть">×</button>`;
+ T.innerHTML=`<header><h3>${n}</h3>${d?`<span>${d}</span>`:''}<span>${r}</span></header><div><p>${t}</p>${MORE[i]?`<ul class="more">${MORE[i].map(q=>`<li>${q}</li>`).join('')}</ul>`:''}${docs(i)}${w?`<p class="warn">${w}</p>`:''}<div class="way">${ev>=0?`<button class="b" data-ev="${ev}">Показать в линейке века</button>`:''}<button class="b" data-w="${i}">Найти в мире</button><button class="b" data-trk="${i}">Пройти путь</button>${s?`<span>Источник: ${s.split(' ').map(q=>`<a href="${esc(S[q][0])}">${S[q][1]}</a>`).join(', ')}</span>`:''}</div>${i!==ME?`<div class="way" role="group" aria-label="Путь родства">${pt.filter(a=>a[0]!=='~').map(a=>`<button class="b" data-go="${a}" ${a===i?'aria-current="true"':''}>${short(P[a][5])}</button>`).join('<span aria-hidden="true">→</span>')}</div>`:''}${notesHTML(i)}<div class="kin">${kin(i).map(([t,a])=>`<div><b>${t}</b>${a.map(k=>`<button class="b" data-go="${k}">${short(P[k][5])}</button>`).join('')}</div>`).join('')}</div></div><button class="b x" aria-label="Закрыть">×</button>`;
  const b=$('p-'+i),o=$('wood'),a=b.getBoundingClientRect(),z=o.getBoundingClientRect(),q=T.getBoundingClientRect(),bh=calm.matches?'auto':'smooth';
  if(a.left<z.left||a.right>z.right)o.scrollTo({left:o.scrollLeft+a.left-z.left-z.width/2+49,behavior:bh});
  if(see)requestAnimationFrame(()=>{const a=b.getBoundingClientRect(),q=T.getBoundingClientRect(),d=a.top<0?a.top-20:a.bottom>q.top?a.bottom-q.top+20:0;if(d)scrollTo({top:scrollY+d,behavior:bh})})}
@@ -1978,7 +2068,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)shut()});
 $('tree').onkeydown=e=>{const i=e.target.dataset?.i;if(!i||!e.key.startsWith('Arrow'))return;const[,x,y,p]=P[i],row=ids.filter(k=>Math.abs(P[k][2]-y)<40).sort((a,b)=>P[a][1]-P[b][1]),n=row.indexOf(i);
  const kid=ids.filter(k=>P[k][3].split(' ').includes(i)),to={ArrowUp:p.split(' ')[0],ArrowDown:kid.find(k=>line.has(k))||kid[0],ArrowLeft:row[n-1],ArrowRight:row[n+1]}[e.key];e.preventDefault();if(to){$('p-'+to).focus({preventScroll:true});pick(to,1)}};
 for(const b of document.querySelectorAll('[data-j]'))if(b.closest('.hero')&&b.closest('.way'))b.onclick=()=>$('wood').scrollTo({left:b.dataset.j/2510*$('wood').scrollWidth-$('wood').clientWidth/2,behavior:calm.matches?'auto':'smooth'});
-window.FAM={P,S,I,X:MORE,docs,ids,kin,short,esc,col,showTree:i=>{const n=$('p-'+i);n.scrollIntoView({block:'center'});pick(i,1);n.focus({preventScroll:true})}};
+window.FAM={P,S,I,X:MORE,docs,ids,kin,short,esc,col,rel:relOf,me:()=>ME,line:myLine,showTree:i=>{const n=$('p-'+i);n.scrollIntoView({block:'center'});pick(i,1);n.focus({preventScroll:true})}};
 $('wood').scrollLeft=1190/2510*$('wood').scrollWidth-$('wood').clientWidth/2;
 
 const L={ved:[25.02,55.17,'Ведерай'],zhi:[28.66,50.25,'Житомир'],mos:[37.62,55.75,'Москва'],kam:[40.27,48.32,'Каменск'],nej:[44.32,58.83,'Кологрив'],kaz:[49.1,55.8,'Казань'],ani:[25.1,55.53,'Аникщяй'],kol:[150.8,59.56,'Колыма'],vya:[34.3,55.21,'Вязьма'],ukm:[24.75,55.25,'Укмерге'],vil:[25.28,54.69,'Вильнюс'],kau:[23.9,54.9,'Каунас'],tel:[22.25,55.98,'Тельшяй'],tam:[41.44,52.72,'Тамбов'],stg:[44.5,48.7,'Сталинград'],koln:[6.96,50.94,'Кёльн'],kaz2:[70,48,'Казахстан'],one:[35.4,61.7,'Онежское озеро']};
@@ -2024,7 +2114,7 @@ const LIFE={so:'1901-1920 zhi мещанин из Озёр, живёт в Жит
 const Y0=1897,Y1=2005;
 /* перевод данных: имена, годы, родство, истории, места, события, линии жизни */
 if(window.TR&&window.LANG!=='ru'){const _t=window.TR;
- for(const i in P)for(const j of [5,6,7,8,10])if(P[i][j])P[i][j]=_t(P[i][j]);
+ window.RU0={};for(const i in P){RU0[i]=[P[i][5],P[i][7]];for(const j of [5,6,7,8,10])if(P[i][j])P[i][j]=_t(P[i][j])}
  for(const k in L)L[k][2]=_t(L[k][2]);
  for(const e of E){e[4]=_t(e[4]);e[5]=_t(e[5])}
  for(const i in MORE)MORE[i]=MORE[i].map(_t);
@@ -2069,7 +2159,8 @@ const nmp=p=>p?(L[p]?L[p][2]:p):'Место неизвестно';
 const visp=p=>L[p]&&L[p][0]>5&&L[p][0]<72&&L[p][1]>46&&L[p][1]<62.5;
 const cut=t=>{const q=String(t).trim();if(q.length<190)return q;const p=q.slice(0,190),i=p.lastIndexOf('. ');return i>80?p.slice(0,i+1):p.replace(/\s\S*$/,'')+'…'};
 const MUZH=new Set(['Илья','Никита','Фома','Миша','Гриша','Саша','Лёша','Алёша','Юра','Дима','Кузьма','Матас','Теодорас','Юргис','Витя','Серёжа']);
-const fem=i=>/(бабушк|мать|матери|сестра|дочь|тёт|племянниц|жена|супруга|внучка|правнучка|прабабушк)/i.test(P[i][7]||'')?true:/(дед|отец|брат|сын|дядя|племянник|муж|внук|правнук|прадед)/i.test(P[i][7]||'')?false:(n=>/[аяей]$/.test(n)&&!MUZH.has(n))((P[i][5]||'').split(' ')[0]),
+const RUK=i=>(window.RU0&&RU0[i]?RU0[i][1]:P[i][7])||'',RUN=i=>(window.RU0&&RU0[i]?RU0[i][0]:P[i][5])||'';
+const fem=i=>/(бабушк|мать|матери|сестра|дочь|тёт|племянниц|жена|супруга|внучка|правнучка|прабабушк)/i.test(RUK(i))?true:/(дед|отец|брат|сын|дядя|племянник|муж|внук|правнук|прадед)/i.test(RUK(i))?false:(n=>/[аяей]$/.test(n)&&!MUZH.has(n))(RUN(i).split(' ')[0]),
  chel=n=>n%10==1&&n%100!=11?'человек':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'человека':'человек';
 const XP=p=>((YX(L[p][0])-YB[0])/YB[2]*100).toFixed(1),YPC=p=>((YY(L[p][1])-YB[1])/YB[3]*100).toFixed(1);
 function year(y,focus){YEAR=y=Math.min(Y1,Math.max(Y0,y));$('ys').value=y;$('yv').textContent=y;
@@ -2176,6 +2267,64 @@ function pile(){const box=$('pilelist');if(!box)return;
   :'<div class="row"><b>Пока пусто</b><p>Будьте первым: нажмите «Добавить» и расскажите то, чего здесь нет.</p></div>'}
 const ordA=[...ids].sort((a,b)=>P[a][2]-P[b][2]||short(P[a][5]).localeCompare(short(P[b][5])));
 $('say-who2').innerHTML='<option value="">— человека нет в древе —</option>'+ordA.map(i=>`<option value="${i}">${short(P[i][5])}${P[i][6]?' · '+P[i][6]:''}</option>`).join('');
+/* догадка «кто на фото»: дата съёмки из файла, цвет снимка, кто в эти годы жил */
+function exifYear(f){return new Promise(res=>{const r=new FileReader();
+ r.onload=()=>{try{const v=new DataView(r.result);if(v.getUint16(0)!==0xFFD8)return res(null);
+  let o=2;while(o<v.byteLength-4){const m=v.getUint16(o);if(m===0xFFE1){const s2=o+10;if(v.getUint32(o+4)!==0x45786966)break;
+    const le=v.getUint16(s2)===0x4949,g16=p=>v.getUint16(p,le),g32=p=>v.getUint32(p,le);
+    const first=s2+g32(s2+4);const walk=d=>{const n=g16(d);for(let k=0;k<n;k++){const e=d+2+k*12,t=g16(e);
+      if(t===0x9003||t===0x0132||t===0x9004){const off=s2+g32(e+8);let str='';for(let q=0;q<10;q++)str+=String.fromCharCode(v.getUint8(off+q));
+       const y=+str.slice(0,4);if(y>1820&&y<2100)return y}
+      if(t===0x8769)return walk(s2+g32(e+8))}return null};
+    return res(walk(first))}
+   if((m&0xFF00)!==0xFF00)break;o+=2+v.getUint16(o+2)}
+  res(null)}catch(e){res(null)}};
+ r.onerror=()=>res(null);r.readAsArrayBuffer(f.slice(0,131072))})}
+function look(src){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';
+ im.onload=()=>{try{const c=document.createElement('canvas'),n=64;c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(im,0,0,n,n);const m=monoScore(x.getImageData(0,0,n,n).data);
+  res({one:m.one,sat:m.sat,w:im.naturalWidth,h:im.naturalHeight})}
+  catch(e){res({one:0,sat:1})}};
+ im.onerror=()=>res({one:0,sat:1});im.src=src})}
+async function faceCount(src){try{if(!('FaceDetector'in window))return null;
+ const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+ return (await new window.FaceDetector({fastMode:true}).detect(im)).length}catch(e){return null}}
+function monoScore(d){let sx=0,sy=0,w=0,sat=0,cnt=0;
+ for(let p=0;p<d.length;p+=4){const r=d[p]/255,g=d[p+1]/255,b=d[p+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),dd=mx-mn;
+  if(mx<.07)continue;sat+=dd/mx;cnt++;if(dd<.02)continue;
+  let h;if(mx===r)h=((g-b)/dd)%6;else if(mx===g)h=(b-r)/dd+2;else h=(r-g)/dd+4;h*=Math.PI/3;
+  sx+=Math.cos(h)*(dd/mx);sy+=Math.sin(h)*(dd/mx);w+=dd/mx}
+ return {one:w?Math.hypot(sx,sy)/w:1,sat:cnt?sat/cnt:0}}
+function rankAt(y,n){const mine=myLine(ME),out=[];
+ for(const i of ids){if(!P[i]||i.startsWith('~'))continue;
+  const a=FAM.alive(i,y);if(a===false)continue;
+  const age=+(FAM.age(i,y)||'').replace(/[^\d]/g,'');
+  let sc=a===true?3:1;
+  if(age){if(age>=2&&age<=75)sc+=2;if(age>=12&&age<=55)sc+=1;if(age>88)sc-=4}
+  if(mine.has(i))sc+=2;
+  if(!(DOC[i]||[]).length)sc+=2;
+  if(P[i][8])sc+=1;
+  out.push([sc,i])}
+ out.sort((p,q)=>q[0]-p[0]||P[p[1]][5].localeCompare(P[q[1]][5]));
+ return out.slice(0,n).map(q=>[q[1],y])}
+function guessWho(info){const now=new Date().getFullYear();
+ const old=info.one>.9||info.sat<.12;   /* один тон или почти нет цвета — похоже на старый отпечаток */
+ let list=[],sure=false,era;
+ if(info.year&&info.year<2008){list=rankAt(info.year,6);sure=true;era=info.year}
+ else if(old){list=rankAt(1955,3).concat(rankAt(1930,2),rankAt(now-5,1));era='старый'}
+ else {list=rankAt(now-5,4).concat(rankAt(1980,2));era='недавний'}
+ return {list,sure,era,year:info.year||(old?1955:now-5)}}
+function guessLine(g,info){const b=[];
+ if(info.year&&info.year<2008)b.push(`по дате в файле — ${info.year} год`);
+ else if(g.era==='старый')b.push('похоже на старый отпечаток');
+ else b.push('похоже на недавний снимок');
+ if(info.year&&info.year>=2008)b.push(`файл от ${info.year} года — если это скан, год другой`);
+ if(info.faces)b.push(info.faces===1?'лицо одно':`лиц на снимке ${info.faces}`);
+ return b.join(', ')}
+function chips(g,pickFn,id){
+ return `<div class="guess"><p>Похоже, это кто-то из них. ${g.hint}</p><div class="way">`+
+  g.list.map(([i,y])=>`<button type="button" class="b" data-guess="${id||''}|${i}">${short(P[i][5])}${FAM.age(i,y)?' · '+y+', '+FAM.age(i,y):''}</button>`).join('')+
+  `<button type="button" class="b" data-guess="${id||''}|?">Другой человек</button></div></div>`}
 let FILES=[];
 const LIM={image:8,audio:20,video:50};
 $('say-img').onchange=e=>{FILES=[];$('say-prev').hidden=true;$('say-prev').innerHTML='';const bad=[];
@@ -2186,7 +2335,13 @@ $('say-img').onchange=e=>{FILES=[];$('say-prev').hidden=true;$('say-prev').inner
  $('say-note').textContent=bad.join('; ');
  if(FILES.length){$('say-prev').innerHTML=FILES.map(f=>{const u=URL.createObjectURL(f),k=f.type.split('/')[0];
    return k==='image'?`<img src="${u}" alt="">`:k==='audio'?`<audio controls src="${u}"></audio>`:`<video controls playsinline src="${u}"></video>`}).join('');
-  $('say-prev').hidden=false}};
+  $('say-prev').hidden=false}
+ const im=FILES.find(f=>f.type.startsWith('image'));
+ const box=$('say-guess');if(box){box.innerHTML='';box.hidden=true;
+  if(im){(async()=>{const u=URL.createObjectURL(im);
+   const info=await look(u);info.year=await exifYear(im);info.faces=await faceCount(u);
+   const g=guessWho(info);g.hint=guessLine(g,info);
+   box.innerHTML=chips(g,null,'');box.hidden=false})()}}};
 function openSay(i){const d=$('say');
  $('say-h').textContent=i&&P[i]?`Добавить: ${short(P[i][5])}`:'Добавить в семейную копилку';
  $('say-who2').value=i&&P[i]?i:'';
@@ -2252,9 +2407,31 @@ function applyRec(n){const key=String(n.id||(n.created_at||'')+'|'+(n.text||'').
  if(pid&&!NOTES[pid])NOTES[pid]=[];
  if(pid&&n.person!==pid&&!(NOTES[pid]||[]).includes(n))NOTES[pid].unshift(n)}
 
+const MYPH=(()=>{try{return JSON.parse(localStorage.getItem('myph')||'{}')}catch(e){return {}}})();
+for(const f in MYPH){const p=PH.find(q=>q.f===f);if(p&&P[MYPH[f]]){p.who=MYPH[f];(DOC[MYPH[f]]=DOC[MYPH[f]]||[]).push([f,p.cap||'Семейная фотография'])}}
+async function albumGuess(){for(const p of PH){if(p.who)continue;const box=$('g-'+p.f);if(!box||box.dataset.done)continue;box.dataset.done='1';
+  const info=await look(p.f+'.jpg');info.faces=await faceCount(p.f+'.jpg');
+  const g=guessWho(info);g.hint=guessLine(g,info);box.innerHTML=chips(g,null,p.f);box.hidden=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-guess]');if(!b)return;
+ e.preventDefault();const [fid,who]=b.dataset.guess.split('|');
+ if(!fid){ /* форма копилки */
+  if(who==='?'){$('say-new').focus();$('say-who2').value=''}
+  else{$('say-who2').value=who;const k=$('say-kin');if(k&&!k.value&&ME)k.value=relOf(who,ME)||''}
+  const box=$('say-guess');if(box)box.innerHTML=`<p>Записано: ${who==='?'?'впишите имя ниже':short(P[who][5])}</p>`;
+  return}
+ const p=PH.find(q=>q.f===fid);if(!p)return;
+ if(who==='?'){openSay('');$('say-txt').value=`Фотография ${PH.indexOf(p)+1} из раздела «Фотографии»`;return}
+ p.who=who;MYPH[fid]=who;try{localStorage.setItem('myph',JSON.stringify(MYPH))}catch(err){}
+ (DOC[who]=DOC[who]||[]).push([fid,p.cap||'Семейная фотография']);
+ album();if(sel)pick(sel);
+});
+
 function album(){const g=$('albgrid');if(!g)return;
- g.innerHTML=PH.map((p,k)=>`<figure class="albc" data-img="${p.f}" role="button" tabindex="0" aria-label="Фотография ${k+1}${p.cap?': '+p.cap:''}"><img src="${p.f}.jpg" loading="lazy" alt="${p.cap||'Семейная фотография '+(k+1)}"><figcaption><b>${k+1}</b><span>${p.cap||(p.who?'':'Кто здесь?')}</span></figcaption></figure>`).join('')}
+ g.innerHTML=PH.map((p,k)=>`<figure class="albc" data-img="${p.f}" role="button" tabindex="0" aria-label="Фотография ${k+1}${p.cap?': '+p.cap:''}"><img src="${p.f}.jpg" loading="lazy" alt="${p.cap||'Семейная фотография '+(k+1)}"><figcaption><b>${k+1}</b><span>${p.who&&P[p.who]?short(P[p.who][5]):(p.cap||'Кто здесь?')}</span></figcaption></figure><div class="guess-box" id="g-${p.f}" hidden></div>`).join('');
+ albumGuess()}
 album();
+try{meBar();applyMode()}catch(e){console.error('mebar',e)}
+
 function spread(){PILE.forEach(applyRec);pile();if(sel)pick(sel);
  if(typeof YEAR!=='undefined'&&YEAR)year(YEAR);
  const y=$('ypanel');if(y&&y.querySelector('.yman'))paint()}
