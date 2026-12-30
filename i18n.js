@@ -1102,6 +1102,48 @@ window.I18N_DICT={
 "Записано здесь; на сервер не ушло.":["Saved here; it did not reach the server.", "Įrašyta čia; į serverį nepateko."],
 "Записано. Станет общим, когда подключим базу.":["Saved. It becomes shared once the database is connected.", "Įrašyta. Taps bendra, kai prijungsime duomenų bazę."],
 "Как пользоваться":["How it works", "Kaip naudotis"]};
+/* аккаунты, комментарии, отметки */
+Object.assign(window.I18N_DICT,{
+"Чтобы комментировать, добавлять истории и отмечать людей на фотографиях, нужен аккаунт.":["You need an account to comment, add stories and tag people in photos.","Norint komentuoti, pridėti istorijų ir pažymėti žmones nuotraukose, reikia paskyros."],
+"Создать аккаунт":["Create an account","Sukurti paskyrą"],
+"Вход или новый аккаунт":["Sign in or new account","Prisijungimas arba nauja paskyra"],
+"Пароль, не короче 8 знаков":["Password, at least 8 characters","Slaptažodis, bent 8 ženklai"],
+"Забыли пароль? Попросите Василия, он выдаст новый.":["Forgot your password? Ask Vasilii for a new one.","Pamiršote slaptažodį? Paprašykite Vasilijaus naujo."],
+"Вы уже есть на древе?":["Are you already on the tree?","Ar jau esate medyje?"],
+"— меня там ещё нет —":["— I am not there yet —","— manęs ten dar nėra —"],
+"— выберите —":["— choose —","— pasirinkite —"],
+"Выйти из аккаунта":["Sign out","Atsijungti"],
+"Нажмите на лицо на снимке, потом выберите, кто это.":["Tap a face in the photo, then choose who it is.","Bakstelėkite veidą nuotraukoje, tada pasirinkite, kas tai."],
+"Кто это":["Who is this","Kas tai"],
+"Или имя, если человека нет в древе":["Or a name, if the person is not on the tree","Arba vardas, jei žmogaus medyje nėra"],
+"Отметить":["Tag","Pažymėti"],
+"Отметить человека":["Tag a person","Pažymėti žmogų"],
+"Пока никто не отмечен.":["No one is tagged yet.","Dar niekas nepažymėtas."],
+"Выберите человека или впишите имя.":["Choose a person or type a name.","Pasirinkite žmogų arba įrašykite vardą."],
+"Этот человек здесь уже отмечен.":["This person is already tagged here.","Šis žmogus čia jau pažymėtas."],
+"Не получилось сохранить. Попробуйте ещё раз.":["Could not save. Please try again.","Nepavyko išsaugoti. Bandykite dar kartą."],
+"Фотография из копилки":["Photo from the family","Šeimos atsiųsta nuotrauka"],
+"Семейная фотография. Нажмите, чтобы увеличить":["Family photo. Tap to enlarge","Šeimos nuotrauka. Bakstelėkite, kad padidintumėte"],
+"Комментарии":["Comments","Komentarai"],
+"Комментировать":["Comment","Komentuoti"],
+"Ваш комментарий":["Your comment","Jūsų komentaras"],
+"Напишите пару слов.":["Write a few words.","Parašykite kelis žodžius."],
+"Не отправилось. Проверьте связь и попробуйте ещё раз.":["Not sent. Check your connection and try again.","Neišsiųsta. Patikrinkite ryšį ir bandykite dar kartą."],
+"· видно только вам, пока Василий не подтвердит":["· only you can see this until Vasilii confirms you","· matote tik jūs, kol Vasilijus patvirtins"],
+"Удалить":["Delete","Ištrinti"],
+"Точно удалить?":["Really delete?","Tikrai ištrinti?"],
+"Не удалилось":["Not deleted","Neištrinta"],
+"Пароль короче 8 знаков.":["The password is shorter than 8 characters.","Slaptažodis trumpesnis nei 8 ženklai."],
+"Аккаунт с этой почтой уже есть: нажмите «Войти» выше.":["An account with this email already exists: choose “Sign in” above.","Paskyra su šiuo el. paštu jau yra: viršuje spauskite „Prisijungti“."],
+"Почта или пароль не подошли.":["The email or password is wrong.","Neteisingas el. paštas arba slaptažodis."],
+"Этот пароль слишком простой, придумайте другой.":["This password is too simple, choose another.","Slaptažodis per paprastas, sugalvokite kitą."],
+"Слишком много попыток. Попробуйте позже.":["Too many attempts. Try again later.","Per daug bandymų. Bandykite vėliau."],
+"Не получилось. Проверьте связь и попробуйте ещё раз.":["That did not work. Check your connection and try again.","Nepavyko. Patikrinkite ryšį ir bandykite dar kartą."],
+"Готово, аккаунт создан. Ваши записи увидят все, как только Василий вас подтвердит.":["Done, your account is ready. Everyone will see your posts once Vasilii confirms you.","Paskyra sukurta. Jūsų įrašus visi matys, kai Vasilijus jus patvirtins."],
+"Василий ещё не подтвердил вас: пока ваши записи видите только вы.":["Vasilii has not confirmed you yet: for now only you can see your posts.","Vasilijus jūsų dar nepatvirtino: kol kas savo įrašus matote tik jūs."],
+"Василий не подтвердил этот аккаунт: писать с него нельзя.":["Vasilii did not confirm this account, so it cannot post.","Vasilijus šios paskyros nepatvirtino, rašyti iš jos negalima."],
+"Снимки из семейного архива. Нажмите на любой, чтобы рассмотреть. Под каждым стоит номер: откройте снимок, отметьте на нём человека — и фотография появится в его карточке. Под снимком можно оставить комментарий.":["Pictures from the family archive. Open any photo and tag a person, and it will appear on their card. You can also leave a comment.","Nuotraukos iš šeimos archyvo. Atverkite nuotrauką ir pažymėkite žmogų – ji atsiras jo kortelėje. Taip pat galite palikti komentarą."]
+});
 (function(){
 var L='ru';try{L=localStorage.getItem('lang')||'ru'}catch(e){}
 if(L==='lt'){}else if(L==='en'){}else L='ru';
@@ -1149,6 +1191,8 @@ var RU=[
  [/В этом году его не стало/,L==='en'?'He died this year':'Šiais metais jo nebeliko'],
  [/Находка (\d+) из (\d+)/,L==='en'?'Find $1 of $2':'Radinys $1 iš $2'],
  [/(\d+) из (\d+)/,L==='en'?'$1 of $2':'$1 iš $2'],
+ [/^Фотография (\d+)$/,L==='en'?'Photo $1':'Nuotrauka $1'],
+ [/^Комментарии: /,L==='en'?'Comments: ':'Komentarai: '],
  [/МБ/g,'MB'],
  [/(\d{4}) год(?![а-яё])/g,L==='en'?'$1':'$1 m.'],
  [/≈/,'≈']
@@ -1180,7 +1224,7 @@ function node(n){
  if(n.nodeType===3){if(CY.test(n.nodeValue))n.nodeValue=fix(n.nodeValue);return}
  if(n.nodeType!==1)return;
  for(var i=0;i<ATT.length;i++){var a=n.getAttribute&&n.getAttribute(ATT[i]);if(a&&CY.test(a)){var f=fix(a);if(f!==a)n.setAttribute(ATT[i],f)}}
- if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.id==='lang-bar')return;
+ if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.id==='lang-bar'||n.getAttribute('translate')==='no')return;
  for(var c=n.firstChild;c;c=c.nextSibling)node(c)}
 window.I18N_WALK=function(r){try{node(r||document.body)}catch(e){}};
 function boot(){

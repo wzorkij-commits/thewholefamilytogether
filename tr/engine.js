@@ -41,6 +41,8 @@ var RU=[
  [/В этом году его не стало/,L==='en'?'He died this year':'Šiais metais jo nebeliko'],
  [/Находка (\d+) из (\d+)/,L==='en'?'Find $1 of $2':'Radinys $1 iš $2'],
  [/(\d+) из (\d+)/,L==='en'?'$1 of $2':'$1 iš $2'],
+ [/^Фотография (\d+)$/,L==='en'?'Photo $1':'Nuotrauka $1'],
+ [/^Комментарии: /,L==='en'?'Comments: ':'Komentarai: '],
  [/МБ/g,'MB'],
  [/(\d{4}) год(?![а-яё])/g,L==='en'?'$1':'$1 m.'],
  [/≈/,'≈']
@@ -72,7 +74,7 @@ function node(n){
  if(n.nodeType===3){if(CY.test(n.nodeValue))n.nodeValue=fix(n.nodeValue);return}
  if(n.nodeType!==1)return;
  for(var i=0;i<ATT.length;i++){var a=n.getAttribute&&n.getAttribute(ATT[i]);if(a&&CY.test(a)){var f=fix(a);if(f!==a)n.setAttribute(ATT[i],f)}}
- if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.id==='lang-bar')return;
+ if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.id==='lang-bar'||n.getAttribute('translate')==='no')return;
  for(var c=n.firstChild;c;c=c.nextSibling)node(c)}
 window.I18N_WALK=function(r){try{node(r||document.body)}catch(e){}};
 function boot(){
