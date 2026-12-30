@@ -1627,7 +1627,8 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 #auth input,#auth select{width:100%;min-height:44px;padding:0 var(--sp3);border:1px solid var(--hair);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 #auth .way{margin-top:var(--sp4)}
 [hidden]{display:none!important}
-#auth-b{min-width:auto;padding:0 var(--sp3)}
+#auth-b,#admin-b{min-width:auto;padding:0 var(--sp3)}
+#admin{scroll-margin-top:80px}
 #auth .seg2{display:flex;gap:6px;margin-bottom:var(--sp3)}#auth .seg2 .b{flex:1;padding:8px 12px;font-size:15px}
 #auth #auth-lost{margin:var(--sp3) 0 0}
 #auth .warn,#photo .warn{color:var(--ink);background:var(--parch);border-radius:var(--r-m);padding:var(--sp2) var(--sp3);font-size:14px;margin:var(--sp3) 0 0}
@@ -1847,6 +1848,8 @@ nav.top{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
 <p>Сюда попадает всё, что присылают родные: истории, поправки, даты, фотографии. Записи видны всем и сразу появляются в карточке человека.</p>
 <div class="way"><button class="b main" id="addbtn">Добавить</button></div>
 <div id="admin" hidden>
+<h3>Админка</h3>
+<p class="ynote">Этот раздел видите только вы. Всего зарегистрировалось: <b id="memn">0</b>.</p>
 <h3>Кто просится в карту</h3>
 <div id="adminlist" class="rows"></div>
 <div class="way"><button type="button" class="b" id="inv-make">Создать приглашение</button><button type="button" class="b" id="inv-stop">Отключить все ссылки</button><span id="inv-out"></span></div>
@@ -2715,13 +2718,14 @@ async function authInit(){
  if(stored('inv')&&!(p&&p.status==='approved'&&!inv))openAuth();
  else if(SB.uid&&!p)openAuth()}
 async function adminPanel(){const box=$('admin');if(!box)return;box.hidden=!SB.owner;if(!SB.owner)return;
+ let nb=$('admin-b');if(!nb){nb=document.createElement('button');nb.id='admin-b';nb.type='button';nb.className='b lang';nb.onclick=()=>box.scrollIntoView({behavior:calm.matches?'auto':'smooth'});$('auth-b').before(nb)}
  let list=[];try{list=await SB.all('profiles')}catch(e){}
- const row=(p,b)=>`<div class="row"><b translate="no">${esc(p.name)}</b><span translate="no">${esc(p.email||'')}</span>
+ const row=(p,b)=>`<div class="row"><b translate="no">${esc(p.name)}</b><span translate="no">${esc(p.email||'')}</span><span>зарегистрировался(-ась) ${dt(p.created_at)}</span>
   <span>${p.person&&P[p.person]?'на древе: '+short(P[p.person][5]):''} ${p.mother&&P[p.mother]?'мама: '+short(P[p.mother][5]):''} ${p.father&&P[p.father]?'папа: '+short(P[p.father][5]):''}</span><span class="way">${b}</span></div>`;
  const ok=id=>`<button type="button" class="b" data-ok="${id}">Принять</button>`,no=id=>`<button type="button" class="b" data-no="${id}">Отклонить</button>`;
- const wait=list.filter(p=>p.status==='pending'),rest=list.filter(p=>p.status!=='pending');
+ const wait=list.filter(p=>p.status==='pending');nb.textContent='Админка'+(wait.length?' · '+wait.length:'');const rest=list.filter(p=>p.status!=='pending');
  $('adminlist').innerHTML=wait.map(p=>row(p,ok(p.id)+no(p.id))).join('')||'<p>Заявок нет.</p>';
- $('members').innerHTML=rest.map(p=>row(p,p.id===SB.uid?'<span>Это вы</span>':p.status==='refused'?'<span>Отклонён</span>'+ok(p.id):no(p.id)+`<button type="button" class="b" data-pw="${p.id}">Новый пароль</button>`)).join('');
+ $('memn').textContent=list.length;$('members').innerHTML=rest.map(p=>row(p,p.id===SB.uid?'<span>Это вы</span>':p.status==='refused'?'<span>Отклонён</span>'+ok(p.id):no(p.id)+`<button type="button" class="b" data-pw="${p.id}">Новый пароль</button>`)).join('');
  $('inv-make').onclick=async()=>{const c=[...crypto.getRandomValues(new Uint8Array(14))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');
   let good=false;try{good=(await SB.api('/rest/v1/invites',{method:'POST',body:JSON.stringify({code:c,created_by:SB.mail})})).ok}catch(e){}
   const url=location.origin+location.pathname+'?invite='+c;
