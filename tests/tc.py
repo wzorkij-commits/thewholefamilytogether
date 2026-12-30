@@ -3,7 +3,7 @@ with P() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  c=b.new_context(viewport={'width':1280,'height':900});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
  g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:300]))
- g.goto('http://localhost:8123/index.html');g.wait_for_timeout(4500)
+ g.goto('http://localhost:8123/mir.html');g.wait_for_timeout(4500)
  print('части',g.evaluate("[...document.querySelectorAll('.top a')].map(a=>a.textContent).join(' ')"))
  g.click('#enter');g.wait_for_timeout(800);print('камера0',g.evaluate("WORLD.cam().map(v=>+v.toFixed(2))"))
  g.evaluate("WORLD.orbit(1.1,.3);WORLD.sim(.2)");g.wait_for_timeout(600);print('камера1',g.evaluate("WORLD.cam().map(v=>+v.toFixed(2))"));g.screenshot(path='c1.png',timeout=60000)

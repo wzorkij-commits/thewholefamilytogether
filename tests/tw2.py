@@ -3,7 +3,7 @@ with P() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
  def page(w,h,m=False):
   c=b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
-  g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:400]));g.goto('http://localhost:8123/index.html');g.wait_for_timeout(5000);return g
+  g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:400]));g.goto('http://localhost:8123/mir.html');g.wait_for_timeout(5000);return g
  S=lambda g,n:g.screenshot(path=n,timeout=60000)
  g=page(1280,800);S(g,'w0.png');g.click('#enter');g.wait_for_timeout(1500)
  for n,(x,z) in enumerate([(4,-58),(222,-126),(-36,-150)]):

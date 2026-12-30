@@ -1,17 +1,30 @@
 {
-  "name": "Карта семьи: Гудковы, Зоркие, Купстасы",
-  "short_name": "Карта семьи",
-  "description": "Родословное древо на 127 человек, линейка века, срезы и трёхмерный мир семьи.",
+  "name": "История семьи: Гудковы, Зоркие, Купстасы",
+  "short_name": "История семьи",
+  "description": "Семейное древо, документы, хроника, места и рассказы родных.",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#1d1d1f",
+  "background_color": "#f8f8f3",
+  "theme_color": "#f8f8f3",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

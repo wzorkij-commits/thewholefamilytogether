@@ -18,6 +18,10 @@ function plu(n,a,b,c){return n%10===1&&n%100!==11?a:([2,3,4,5,6,7,8,9].indexOf(n
 var people=L==='en'?function(n){return n+(n===1?' person':' people')}:function(n){return n+' '+plu(n,'žmogus','žmonės','žmonių')};
 var yrs=L==='en'?function(n){return n+(n===1?' year':' years')}:function(n){return n+' m.'};
 var RU=[
+
+ [/^в вашей линии (\d+) из (\d+)$/,L==='en'?'your line: $1 of $2':'jūsų linijoje $1 iš $2'],
+ [/^Предок в (\d+)-м поколении$/,L==='en'?'Ancestor $1 generations back':'$1-os kartos protėvis'],
+ [/^Потомок в (\d+)-м поколении$/,L==='en'?'Descendant $1 generations on':'$1-os kartos palikuonis'],
  [/в мире (\d+) (?:человека|человек|людей)/,function(m,n){return L==='en'?'in the world: '+people(+n):'pasaulyje: '+people(+n)}],
  [/у (\d+) возраст примерный/,function(m,n){return L==='en'?n+' with an approximate age':n+' – amžius apytikslis'}],
 
