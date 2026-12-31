@@ -7,7 +7,7 @@ gl:['Поляна у древа',0,0,27,'#9ccc62','#a9d8ee','round','Здесь 
 mos:['Москва',0,-82,42,'#c8bd84','#f1d9b4','birch','Город, где встретились все три ветви'],
 vya:['Вязьма',-78,-66,17,'#8e9a72','#c3c9c4','birch','Октябрь 1941 года'],
 one:['Онежское озеро',-46,-172,24,'#7fae7c','#b5dcec','pine','Любимое место Петра'],
-nej:['Кологрив',88,-122,23,'#5f9d4f','#bfe0c8','pine','Лесная родина Веры'],
+nej:['Кологрив',88,-122,23,'#5f9d4f','#bfe0c8','pine','Лесной край, где выросла Вера'],
 kaz:['Казань',132,-52,18,'#e3d9d3','#efd9e0','birch','Эвакуация, 1941–1942'],
 kol:['Колыма',222,-148,22,'#edf3f8','#c7d6e6','none','Сюда в 1937 году отправили Дмитрия Фроловича'],
 ani:['Аникщяй',-152,-58,20,'#b2d66c','#b9e2f2','round','Литва. Здесь Эгле провела детство'],
@@ -21,7 +21,7 @@ const ROAD=['gl mos','gl gru','gru mos','gru kaz','gl zhi','gl kam','gl ved','mo
 const WHO={// место, dx, dz
 mos:{ma:[-25,-15],pe:[-17,-12],ve:[2,-24],zhd:[17,-13],mar:[24,-12],ne:[-30,10],an:[30,13],dd:[27,-3],gm:[22,1],df:[37,-7],dw:[40,-2],ls:[35,1],fr:[-13,35]},
 gru:{ldv:[-39,-12],gec:[-39,0],abr:[-33,-18],etk:[-27,-20],hir:[-37,10],han:[-31,14],gda:[-27,20],rak:[-21,23],kdv:[-25,2],sim:[-20,-2],isa:[-21,-18],sar:[-16,-18],ent:[-25,-10],wol:[-20,-10],aya:[-18,10],din:[-14,14],rah:[-10,18],ily:[-4,4],fai:[2,6],nik:[10,6],yak:[4,-14],hei:[10,-14],lbz:[8,-6],sos:[14,-6],elz:[20,-14],fed:[25,-12],ann2:[18,10],sis:[23,14]},
-zhi:{so:[-4,2],lea:[1,4]},nej:{ya:[-6,3],eli:[1,5]},kam:{op:[2,4]},ved:{ak:[3,4]},ani:{ol:[5,3],eg:[-8,8]},kau:{al:[-3,6],van:[2,8],avn:[8,5]},vil:{li:[-3,5],dro:[2,8],rim:[8,6],pog:[-10,7]}};
+zhi:{so:[-4,2],lea:[1,4]},nej:{ya:[-6,3],eli:[1,5],nin:[6,1]},kam:{op:[2,4]},ved:{ak:[3,4]},ani:{ol:[5,3],eg:[-8,8]},kau:{al:[-3,6],van:[2,8],avn:[8,5]},vil:{li:[-3,5],dro:[2,8],rim:[8,6],pog:[-10,7]}};
 const RING=[['mis',-9,9],['ann',-13,8],['vio',-17,5],['lev',-13,2],['nat',-13,-4],['ver',-9,-10],['any2',-14,-10],['liz',-18,-7],['vol',-5,-15],['al2',1,-14],['gof',6,-14],['man',2,-19],['nad',7,-19],['gri',11,-16],['sas',14,-12],['dm',4,-23],['dn',9,-23],['var',15,-17],['sof',-17,12],['lz2',-13,14],['aly',-9,17],['dal',15,-5],['rut',18,-1],['rth',21,2],['tom',14,2],['mr2',16,6],['urt',21,7],['eg2',18,11],['mat',14,13],['teo',10,15],['jur',23,11],['kri',6,17],['jus',2,20],['ale',-3,19]];
 WHO.gl={};for(const[i,x,z]of RING)WHO.gl[i]=[x,z];
 // место, dx, dz, название, текст, о ком
@@ -53,7 +53,9 @@ const FIND=[
 ['ani',-4,-6,'Шлем лётчицы','Сёстры Эгле стали актрисами, а она авиатором. Где она летала, пока неизвестно.','eg'],
 ['kau',-9,2,'Общий камень','Александрас и Ольга развелись, но на надгробии в Каунасе стоят оба имени.','ol'],
 ['vil',-14,1,'Обгоревшая кукла','Ольга полгода руководила театром кукол в Вильнюсе. После пожара её уволили.','ol'],
-['vil',13,2,'Радиомикрофон','После войны Лидия одной из первых читала новости по радио из Вильнюса.','li']];
+['vil',13,2,'Радиомикрофон','После войны Лидия одной из первых читала новости по радио из Вильнюса.','li'],
+['mos',-29,-22,'Поэма с подписью','В 1924 году поэт Безыменский подарил Марку «Комсомолию» и написал: «Муньке Зоркому, дружищу из дружищ».','ma'],
+['mos',-6,-30,'Гонорар товарища Лина','Перед отъездом товарищ Лин просил Веру отдать его гонорар в фонд помощи Испании. Вероятно, это был Хо Ши Мин.','ve']];
 const wx=(p,d)=>PL[p][1]+d,wz=(p,d)=>PL[p][2]+d,LAKE=[-66,-190,25];
 let ren;try{ren=new T.WebGLRenderer({canvas:cv,antialias:!touch,powerPreference:'high-performance'})}catch(e){$('enter').hidden=true;$('start').querySelector('p').textContent='Этот браузер не показывает трёхмерную графику. Все люди и истории есть в древе ниже.';W.style.height='auto';W.style.minHeight='300px';window.WORLD={go(){}};throw e}
 ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));ren.shadowMap.enabled=!touch;ren.shadowMap.type=T.PCFSoftShadowMap;
@@ -168,7 +170,7 @@ function yearView(y){YR=y=+y||0;let un=0;
  $('wys').value=y||1941;
  if(y)hint(`${y} год: в мире ${n} ${n%10===1&&n%100!==11?'человек':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'человека':'человек'}`+(un?`, у ${un} возраст примерный`:''),3.5)}
 const hint=(t,s=6)=>{$('hint').textContent=t;$('hint').hidden=!t;tHint=s};
-function card(o){open=o;const c=$('card');let h;if(o.k==='p'){seen.add(o.i);const[b,,,,,n,d,r,t,s,w]=P[o.i],x=F.X[o.i];c.className=b;h=`<header><h3>${n}</h3>${d?`<span>${d}</span>`:''}<span>${r}</span></header><div><p>${t}</p>${x?`<ul class="more">${x.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}${F.docs(o.i)}${w?`<p class="warn">${w}</p>`:''}<p>К кому пойдём дальше?</p><div class="kin">${F.kin(o.i).map(([t,a])=>`<div><b>${t}</b>${a.map(k=>k==='you'?'<span>вы</span>':`<button class="b" data-to="${k}">${F.short(P[k][5])}</button>`).join('')}</div>`).join('')}</div>${s?`<p>Источник: ${s.split(' ').map(q=>`<a href="${F.esc(F.S[q][0])}">${F.S[q][1]}</a>`).join(', ')}</p>`:''}${F.notes?F.notes(o.i):""}<p><button class="b" data-tree="${o.i}">Показать на древе</button> <button class="b" data-trk="${o.i}">Пройти путь</button></p></div>`}
+function card(o){open=o;const c=$('card');let h;if(o.k==='p'){seen.add(o.i);const[b,,,,,n,d,r,t,s,w]=P[o.i],x=F.X[o.i];c.className=b;h=`<header><h3>${n}</h3>${d?`<span>${d}</span>`:''}<span>${r}</span></header><div><p>${t}</p>${x?`<ul class="more">${x.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}${F.docs(o.i)}${w?`<p class="warn">${w}</p>`:''}<p>К кому пойдём дальше?</p><div class="kin">${F.kin(o.i).map(([t,a])=>`<div><b>${t}</b>${a.map(k=>k==='you'?'<span>вы</span>':`<button class="b" data-to="${k}">${F.short(P[k][5])}</button>`).join('')}</div>`).join('')}</div>${s?`<p>Источник: ${s.split(' ').map(q=>F.S[q][0]?`<a href="${F.esc(F.S[q][0])}">${F.S[q][1]}</a>`:F.S[q][1]).join(', ')}</p>`:''}${F.notes?F.notes(o.i):""}<p><button class="b" data-tree="${o.i}">Показать на древе</button> <button class="b" data-trk="${o.i}">Пройти путь</button></p></div>`}
 else{got.add(o.i);c.className='k';h=`<header><h3>${o.n}</h3><span>Находка ${got.size} из ${finds.length}</span></header><div><p>${o.t}</p>${o.img?`<figure><a href="${o.img}.jpg" data-img="${o.img}"><img src="${o.img}.jpg" alt="${o.n}"></a><figcaption>Нажмите, чтобы увеличить</figcaption></figure>`:''}<p><button class="b" data-to="${o.who}">Найти: ${F.short(P[o.who][5])}</button></p></div>`}
 c.innerHTML=h+'<button class="b x" aria-label="Закрыть">×</button>';c.hidden=false;c.scrollTop=0;$('near').hidden=true;hint('');save()}
 const shut=()=>{open=null;$('card').hidden=true};
