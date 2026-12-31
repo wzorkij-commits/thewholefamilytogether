@@ -3,7 +3,7 @@ with P() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  c=b.new_context(viewport={'width':1280,'height':900});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort())
  g=c.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:300]))
- g.goto('http://localhost:8123/mir.html');g.wait_for_timeout(4000)
+ g.goto('http://localhost:8123/index.html');g.wait_for_timeout(4000)
  g.evaluate("document.getElementById('years').scrollIntoView()");g.wait_for_timeout(600);g.screenshot(path='y1.png',timeout=60000)
  for y in (1902,1922,1938,1969,1991):
   g.evaluate(f"document.querySelector('#years [data-y]').click()")
